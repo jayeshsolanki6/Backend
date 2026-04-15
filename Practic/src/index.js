@@ -19,7 +19,7 @@ app.get("/", (req, res) => {
 app.use(user);
 
 // The client gets the API key from the environment variable `GEMINI_API_KEY`.
-const ai = new GoogleGenAI({apiKey : "AIzaSyAae72unmvFGIdIfwtdRbAEXFy6bD8odsQ"});
+const ai = new GoogleGenAI({});
 
 const getResponse = async (prompt) => {
   const response = await ai.models.generateContent({
