@@ -1,0 +1,142 @@
+what is node js
+need of node js
+node js vs browser javascript engines
+v8 engine
+libUV liberary
+
+node js architecture (how node js works) **
+    server
+    request
+    event loop
+    event queue
+    thread pool
+    blocking operations
+    non-blocking operations
+    node process
+
+blocking vs non-blocking code
+node js modules
+http and https
+global objects
+module wrapper function
+why some methods are in module wraper, why not in global object
+
+common js and module
+fileURLToPath
+
+events in js and node
+event emmitor
+
+fs module
+path module
+streams and buffers
+    transfering heavy data from 1 end to another in the form of chunks
+
+    readable stream
+    writeable stream
+    transform stream
+    pipinf streams
+    buffer in memory
+
+    custom streams (reabable and writeable)
+
+os module
+crypto module
+
+library and framework
+
+API
+REST api
+CRUD
+express
+requests (get, post, put, patch, delete)
+
+query, parameters and headers (in url and request body)
+
+what is express
+middleware
+routes
+express router (grouping all routes in a seprate folder to increase maintainability of code)
+
+cookies
+signed cookies
+stateless and stateful 
+cookies-parser package/library use
+
+http status codes
+headers
+body
+authorized and unauthorized meaning
+
+local storage
+session storage
+
+express session library/package
+
+----------------------------------
+
+mongodb
+mongoos
+ORM (object relational mapping)
+ODM (object document mapping)
+
+schema and model (code releted questions)
+
+----------------------------------
+
+authentication
+authorization
+
+dotenv (why we use .env)
+
+
+-------------------------------
+
+Using an arrow function (() =>) causes this to not refer to the Mongoose document, but instead to the lexical context — which is undefined in this case.
+
+userSchama.pre("save", async (next)=>{
+    if(!this.isModified("password")) return next();
+
+    this.password = await bcrypt.hash(this.password, 10)
+    next()
+})
+
+-------------------------------
+
+req.get('Authorization') and req.header('Authorization');
+why the both works same
+
+why req.body.Authorization works but similarly header not
+
+req.header()
+req.get()
+req.body
+
+-------------------------------
+
+how session is statefull and jwt is stateless
+
+-------------------------------
+
+Cryptography
+RSA key pair
+
+-------------------------------
+
+http tcp (req -> res -> conn close) (one way communication)
+http polling and long polling
+http/udp/tcp
+webRTC
+web sockets (tow way communication) (full duplex)
+why web sockets required
+
+* BUILD YOUR OWN X *
+http://github.com/codecrafters-io/build-your-own-x
+
+------------------------------
+
+cors module/package/dependency
+routers and routes
+bcrypt.genSalt
+
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+</head>
+<body>
+    <h2>WebSocket Client</h2>
+
+    <button onclick="connect()">Connect</button>
+    <button onclick="disconnect()">Disconnect</button>
+
+    <br><br>
+
+    <input type="text" id="msgInput" placeholder="Enter message">
+    <button onclick="sendMessage()">Send</button>
+
+    <h3>Logs:</h3>
+    <div id="logs"></div>
+
+    <script>
+        let socket;
+
+        function log(message) {
+            const div = document.getElementById("logs");
+            div.innerHTML += "<p>" + message + "</p>";
+        }
+
+        function connect() {
+            socket = new WebSocket("ws://localhost:8080");
+
+            socket.onopen = () => {
+                log("✅ Connected to server");
+            };
+
+            socket.onmessage = (event) => {
+                log("📩 Server: " + event.data);
+            };
+
+            socket.onerror = (error) => {
+                log("❌ Error occurred");
+            };
+
+            socket.onclose = () => {
+                log("🔌 Connection closed");
+            };
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("msgInput");
+            socket.send(input.value);
+            log("📤 You: " + input.value);
+            input.value = "";
+        }
+
+        function disconnect() {
+            socket.close();
+        }
+    </script>
+</body>
+</html>
