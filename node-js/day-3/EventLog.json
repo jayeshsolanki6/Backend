@@ -1,6 +1,6 @@
 {
-  "login": 6,
-  "logout": 6,
-  "purchase": 6,
-  "profile_picture": 6
+  "login": 12,
+  "logout": 12,
+  "purchase": 12,
+  "profile_picture": 12
 }
